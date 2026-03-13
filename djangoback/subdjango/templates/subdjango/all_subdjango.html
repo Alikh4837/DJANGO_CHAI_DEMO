@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    All_Django Page
+{% endblock %}
+
+{% block content %}
+    <h1>Welcome to the django Page</h1>
+    <p>This is the content of the django page.</p>
+    
+    <div class="grid grid-cols-3 gap-4 m-4">
+
+        
+        {% for chai in chais %}
+        <div class="p-4 rounded bg-blue-800 text-white">
+            <h2>{{ chai.name }}</h2>
+            <p>Type: {{ chai.get_type_display }}</p>
+            <img class="rounded" src="{{ chai.image.url }}" alt="{{ chai.name }}" width="200" height="200">
+            <a href="{% url 'detail' chai.id %}">
+                <button class="mt-2 px-4 py-2 bg-green-500 text-white rounded">View Details</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% endblock %}
